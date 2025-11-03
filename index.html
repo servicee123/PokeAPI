@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pokémon</title>
+
+  <!-- Google fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet"/>
+
+  <!-- ChartJS -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Icons -->
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/PokeAPI/media/master/logo/pokeapi_256.png">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <img src="https://raw.githubusercontent.com/PokeAPI/media/master/logo/pokeapi_256.png" width="42">
+      <span>Rasyid</span>
+    </div>
+
+    <input id="searchInput" class="search" placeholder="Search Pokémon..."/>
+
+    <!-- Theme Switch -->
+    <label class="theme-toggle">
+      <input type="checkbox" id="themeSwitch">
+      <span class="slider"></span>
+    </label>
+  </header>
+
+  <!-- Filter Chips -->
+  <div id="typeChips" class="chip-container"></div>
+
+  <!-- Title -->
+  <h2 class="section-title">Pokémon</h2>
+
+  <!-- Grid -->
+  <div id="pokemonGrid" class="grid"></div>
+  <div id="loading" class="loading">Loading Pokémon…</div>
+
+<!-- Modal -->
+<div id="modal" class="modal" aria-hidden="true">
+
+  <div class="modal-content">
+
+    <!-- close -->
+    <button id="modalClose" class="close-btn">✕</button>
+
+    <!-- ==== Left: Image + Info ==== -->
+    <div class="modal-left">
+      <div class="modal-sprite">
+        <img id="modalSprite" src="">
+      </div>
+
+      <div class="modal-basic">
+        <div id="modalId" class="poke-id">#000</div>
+        <h2 id="modalName" style="text-transform:capitalize; font-size:22px; font-weight:600;">pokemon</h2>
+        <div id="modalTypes" class="type-row"></div>
+      </div>
+
+      <button id="playCry" class="chip">▶ Sound Cry</button>
+    </div>
+
+    <!-- ==== Right: Stats + Moves + Evolution ==== -->
+    <div class="modal-right">
+
+      <div class="stats-section">
+        <h3 style="margin-bottom:6px;">Stats</h3>
+        <div class="stats-box">
+          <canvas id="statsChart"></canvas>
+        </div>
+      </div>
+
+      <div class="moves-section">
+        <h3 style="margin-bottom:6px;">Moves</h3>
+        <div id="modalMoves" class="moves-grid"></div>
+      </div>
+
+      <div class="evo-section">
+        <h3 style="margin-bottom:6px;">Evolution</h3>
+        <div id="modalEvo" class="evo-row"></div>
+      </div>
+
+    </div>
+
+  <!-- Audio -->
+  <audio id="sfx-pikachu"></audio>
+
+  <script src="app.js"></script>
+</body>
+</html>
